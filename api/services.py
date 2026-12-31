@@ -63,6 +63,18 @@ def update_entry(session, entry: Entry, **changes) -> Entry:
     return entry
 
 
+def review(session, entry: Entry, status: str,
+           comment: str | None = None) -> Entry:
+    """Approve or return a submitted entry."""
+    if entry.status != 'submitted':
+        raise StateError(f'This entry is {entry.status}, not submitted')
+    entry.status = status
+    if comment is not None:
+        entry.comment = comment
+    session.flush()
+    return entry
+
+
 def find_entry(session, entry_id: int) -> Entry:
     entry = session.get(Entry, entry_id)
     if entry is None:

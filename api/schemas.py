@@ -59,6 +59,10 @@ class EntryIn(In):
     hours: Hours
 
 
+class ReturnIn(In):
+    comment: str = Field(min_length=3)
+
+
 class EntryOut(Out):
     id: int
     placement_id: int
