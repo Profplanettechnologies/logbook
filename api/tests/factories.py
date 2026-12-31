@@ -1,15 +1,19 @@
 from datetime import date
 from itertools import count
 
+from werkzeug.security import generate_password_hash
+
 from models import Entry, Placement, User
 
 numbers = count(1)  # every email is new
+PASSWORD = 'long-enough-2026'
+HASH = generate_password_hash(PASSWORD)  # once: scrypt is slow
 
 
 def make_user(session, role='student', **fields):
     n = next(numbers)
     values = dict(email=f'{role}{n}@example.com', full_name=f'Test {n}',
-                  role=role, password_hash='not-a-real-hash')
+                  role=role, password_hash=HASH)
     values.update(fields)
     return add(session, User(**values))
 

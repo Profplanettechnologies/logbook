@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.tsx'
 import { apiUrl } from './api/client'
+import { AuthProvider } from './auth/AuthProvider'
 
 Sentry.init({
   dsn: import.meta.env.VITE_SENTRY_DSN, // unset means off
@@ -27,7 +28,9 @@ createRoot(document.getElementById('root')!, {
 }).render(
   <StrictMode>
     <BrowserRouter useTransitions={false}>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )
