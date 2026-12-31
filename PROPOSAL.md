@@ -39,8 +39,61 @@ logbook is done the same week, not from memory.
 **Won't (this time)**
 - Digital signatures
 - Offline use
+
 ## Data model
+
+```mermaid
+erDiagram
+    users ||--o{ placements : "student on"
+    users ||--o{ placements : "supervises"
+    users ||--o{ placements : "visits as lecturer"
+    placements ||--o{ entries : "has one per week"
+    stored_file |o--o| entries : "photo of"
+
+    users {
+        int id PK
+        string email UK
+        string full_name
+        string role
+    }
+    placements {
+        int id PK
+        int student_id FK
+        int supervisor_id FK
+        int lecturer_id FK
+        string workplace
+        date starts_on
+        date ends_on
+    }
+    entries {
+        int id PK
+        int placement_id FK
+        date week_starting "unique with placement_id"
+        text tasks
+        text skills
+        int hours "0 to 60"
+        string status "submitted, returned or approved"
+        string photo FK "optional, a stored_file name"
+        text comment "when returned"
+    }
+```
+
 ## API endpoints
+
+| Method | Path | Who | Errors | Story |
+|---|---|---|---|---|
+| POST | /api/auth/login | anyone | 400, 401, 429 | S8 |
+| POST | /api/auth/refresh | a logged-in user | 401 | S8 |
+| GET | /api/auth/me | a logged-in user | 401 | S8 |
+| POST | /api/placements | lecturer | 400, 403 | S7 |
+| GET | /api/placements?q=&page= | its lecturer | 400 | S4, S5 |
+| GET | /api/placements/summary | lecturer | 403 | S4 |
+| POST | /api/placements/ID/entries | its student | 400, 403, 409 | S1 |
+| POST | /api/entries/ID/photo | its student | 400, 403, 413 | S1 |
+| GET | /api/placements/ID/entries | its three people | 403, 404 | S2, S6 |
+| PATCH | /api/entries/ID | its student | 400, 403, 409 | S3 |
+| POST | /api/entries/ID/approve | its supervisor | 403, 409 | S2 |
+| POST | /api/entries/ID/return | its supervisor | 400, 403, 409 | S2 |
 ## Screens
 ## Plan: day by day
 ## Deployment and checks
