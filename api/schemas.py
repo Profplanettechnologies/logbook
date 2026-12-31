@@ -59,6 +59,12 @@ class EntryIn(In):
     hours: Hours
 
 
+class EntryFix(In):  # PATCH: send only what you change
+    tasks: str | None = Field(None, min_length=3)
+    skills: str | None = Field(None, min_length=1)
+    hours: Hours | None = None
+
+
 class ReturnIn(In):
     comment: str = Field(min_length=3)
 

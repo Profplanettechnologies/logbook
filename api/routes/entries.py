@@ -4,11 +4,22 @@ from flask_jwt_extended import jwt_required
 
 from app import db
 from guards import check_owner
-from schemas import EntryOut, ReturnIn, to_json
+from schemas import EntryFix, EntryOut, ReturnIn, to_json
 from services import find_entry, review, update_entry
 from uploads import save_photo
 
 bp = Blueprint('entries', __name__, url_prefix='/api/entries')
+
+
+@bp.patch('/<int:entry_id>')
+@jwt_required()
+def fix(entry_id):  # S3
+    entry = find_entry(db.session, entry_id)
+    check_owner(entry.placement, 'student')
+    data = EntryFix.model_validate(request.get_json())
+    update_entry(db.session, entry, **data.model_dump(exclude_none=True))
+    db.session.commit()
+    return to_json(EntryOut, entry)
 
 
 @bp.post('/<int:entry_id>/approve')
