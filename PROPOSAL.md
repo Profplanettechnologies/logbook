@@ -77,7 +77,6 @@ erDiagram
         text comment "when returned"
     }
 ```
-
 ## API endpoints
 
 | Method | Path | Who | Errors | Story |
@@ -96,5 +95,19 @@ erDiagram
 | POST | /api/entries/ID/return | its supervisor | 400, 403, 409 | S2 |
 ## Screens
 ## Plan: day by day
+
+| Day | Wairimu's plan |
+|---|---|
+| D1 | Models, the first migration, test accounts (#2) |
+| D2 | Login with roles (#9); the API for placements, entries, approve and return, photo |
+| D3 | Screens: search (#6), summary (#5), entry form (#3), fix form (#10), review (#4) |
+| D4 | Placement form (#8), end-to-end tests; the print page (#7, a Should) if time allows |
+| D5 | Review speed, accessibility and security; fix what it finds |
+| D6 | Render, Neon, Netlify, the deploy job back |
 ## Deployment and checks
 ## Risks
+
+| Risk | What we do now |
+|---|---|
+| A student signs up as a supervisor | Lecturers set roles; nobody chooses one |
+| Photos of customers' homes | Optional, 2 MB, a warning on the form |
