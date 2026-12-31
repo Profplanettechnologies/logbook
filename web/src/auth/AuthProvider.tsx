@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { apiFetch, whenSignedOut } from '../api/client';
 import {
   clearTokens, getRefreshToken, saveTokens,
@@ -11,6 +12,7 @@ type LoginAnswer = { access_token: string; refresh_token: string;
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [auth, setAuth] = useState<Auth>(() => getRefreshToken()
     ? { status: 'checking' } : { status: 'signedOut' });
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     whenSignedOut(() => setAuth({ status: 'signedOut' }));
@@ -27,11 +29,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       body: JSON.stringify({ email, password }),
     });
     saveTokens(answer.access_token, answer.refresh_token);
+    queryClient.clear();  // the last person's rows go
     setAuth({ status: 'signedIn', user: answer.user });
   }
 
   function logOut() {
     clearTokens();
+    queryClient.clear();
     setAuth({ status: 'signedOut' });
   }
 

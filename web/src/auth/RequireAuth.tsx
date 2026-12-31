@@ -1,5 +1,11 @@
-import { Navigate, Outlet, useLocation } from 'react-router';
-import { useAuth } from './authContext';
+import { Navigate, NavLink, Outlet, useLocation } from 'react-router';
+import { useAuth, type User } from './authContext';
+
+const NAV: Record<User['role'], [path: string, name: string][]> = {
+  student: [['/placements', 'My logbook']],
+  supervisor: [['/placements', 'My students']],
+  lecturer: [['/summary', 'Summary'], ['/placements', 'Search']],
+};
 
 export function RequireAuth() {
   const { auth, logOut } = useAuth();
@@ -14,11 +20,20 @@ export function RequireAuth() {
   }
   return (
     <>
-      <p className="my-2 text-sm">
-        {auth.user.full_name}, {auth.user.role}{' '}
+      <nav aria-label="Main"
+        className="mb-4 flex flex-wrap items-center gap-4 text-sm">
+        {NAV[auth.user.role].map(([path, name]) => (
+          <NavLink key={path} to={path}
+            className="underline aria-[current=page]:font-bold">
+            {name}
+          </NavLink>
+        ))}
+        <span className="ml-auto">
+          {auth.user.full_name}, {auth.user.role}
+        </span>
         <button type="button" onClick={logOut}
           className="rounded border px-2">Log out</button>
-      </p>
+      </nav>
       <Outlet />
     </>
   );

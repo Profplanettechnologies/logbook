@@ -29,7 +29,7 @@ export function LoginPage() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-6 max-w-sm">
-      <h1 className="text-xl font-bold">Log in</h1>
+      <h2 className="text-xl font-bold">Log in</h2>
       <Field label="Email" type="email" autoComplete="username"
         {...field('email')} />
       <Field label="Password" type="password"
