@@ -6,6 +6,9 @@ from tests.conftest import signed_in
 from tests.factories import make_entry, make_user
 
 REFUSED = [  # (who calls, method, path): each one must get 403
+    ('supervisor', 'post', '/api/placements/{p}/entries'),
+    ('other student', 'post', '/api/placements/{p}/entries'),
+    ('other lecturer', 'get', '/api/placements/{p}/entries'),
     ('student', 'get', '/api/placements/summary'),
 ]
 

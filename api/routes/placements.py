@@ -5,11 +5,13 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import joinedload
 
 from app import db
-from guards import role_required
+from guards import check_owner, role_required
 from models import Entry, Placement, User
 from paging import page_of
-from schemas import PlacementIn, PlacementOut, PlacementQuery, to_json
-from services import create_placement, find_user
+from schemas import (EntryIn, EntryOut, PlacementIn, PlacementOut,
+                     PlacementQuery, to_json)
+from services import (add_entry, create_placement, find_placement,
+                      find_user)
 
 bp = Blueprint('placements', __name__, url_prefix='/api/placements')
 
@@ -69,3 +71,22 @@ def summary():  # S4: counted, never stored
          'workplace': p.workplace, 'submitted': waiting,
          'returned': returned, 'approved': approved}
         for p, name, waiting, returned, approved in rows]}
+
+
+@bp.get('/<int:placement_id>/entries')
+@jwt_required()
+def entries_of(placement_id):  # S2, S6: about 26 weeks, so no pages
+    placement = find_placement(db.session, placement_id)
+    check_owner(placement, 'student', 'supervisor', 'lecturer')
+    return {'items': [to_json(EntryOut, e) for e in placement.entries]}
+
+
+@bp.post('/<int:placement_id>/entries')
+@jwt_required()
+def new_entry(placement_id):  # S1
+    placement = find_placement(db.session, placement_id)
+    check_owner(placement, 'student')  # before reading the body
+    data = EntryIn.model_validate(request.get_json())
+    entry = add_entry(db.session, placement, **data.model_dump())
+    db.session.commit()
+    return to_json(EntryOut, entry), 201

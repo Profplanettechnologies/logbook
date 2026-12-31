@@ -133,10 +133,10 @@ def create_app(test_config: dict | None = None) -> Flask:
     # imported here: these modules import db from this file
     from errors import register_errors
     from guards import setup_tokens
-    from routes import auth, files, placements
+    from routes import auth, entries, files, placements
     register_errors(app)
     setup_tokens(jwt)
-    for module in (auth, files, placements):
+    for module in (auth, files, placements, entries):
         app.register_blueprint(module.bp)
 
     @app.get('/api/health')
