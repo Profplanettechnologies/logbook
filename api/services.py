@@ -1,7 +1,7 @@
 """Rules that need more than one row: the database cannot check them."""
 from datetime import date, timedelta
 
-from models import Placement, User
+from models import Entry, Placement, User
 
 
 class RuleError(Exception):  # Day 2 turns it into a 400
@@ -38,6 +38,43 @@ class NotFound(LookupError):  # 404, as in Phase 6's ledger.py
 
 class StateError(Exception):  # 409: the status does not allow it
     pass
+
+
+def add_entry(session, placement: Placement, *, week_starting: date,
+              tasks: str, skills: str, hours: int) -> Entry:
+    week = monday_of(week_starting)  # any day picks its week
+    if not monday_of(placement.starts_on) <= week <= placement.ends_on:
+        raise RuleError('week_starting',
+                        'This week is outside the placement')
+    entry = Entry(placement=placement, week_starting=week,
+                  tasks=tasks, skills=skills, hours=hours)
+    session.add(entry)
+    session.flush()  # entries_one_per_week can refuse it here
+    return entry
+
+
+def update_entry(session, entry: Entry, **changes) -> Entry:
+    if entry.status == 'approved':
+        raise StateError('An approved entry cannot change')
+    for name, value in changes.items():
+        setattr(entry, name, value)
+    entry.status = 'submitted'  # back in the supervisor's queue
+    session.flush()
+    return entry
+
+
+def find_entry(session, entry_id: int) -> Entry:
+    entry = session.get(Entry, entry_id)
+    if entry is None:
+        raise NotFound('No such entry')
+    return entry
+
+
+def find_placement(session, placement_id: int) -> Placement:
+    placement = session.get(Placement, placement_id)
+    if placement is None:
+        raise NotFound('No such placement')
+    return placement
 
 
 def find_user(session, user_id: int, field: str) -> User:

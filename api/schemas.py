@@ -1,8 +1,9 @@
 """Attachment Logbook API: the shapes of what comes in and goes out."""
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+from pydantic_core import PydanticCustomError
 
 
 class In(BaseModel):
@@ -39,6 +40,35 @@ class UserOut(Out):  # never password_hash
     email: str
     full_name: str
     role: str
+
+
+def hours_in_range(hours: int) -> int:
+    if not 0 <= hours <= 60:  # S1's exact words
+        raise PydanticCustomError(
+            'hours_range', 'Hours must be between 0 and 60')
+    return hours
+
+
+Hours = Annotated[int, AfterValidator(hours_in_range)]
+
+
+class EntryIn(In):
+    week_starting: date
+    tasks: str = Field(min_length=3)
+    skills: str = Field(min_length=1)
+    hours: Hours
+
+
+class EntryOut(Out):
+    id: int
+    placement_id: int
+    week_starting: date
+    tasks: str
+    skills: str
+    hours: int
+    status: str
+    photo: str | None  # a name for /api/files/<name>
+    comment: str | None
 
 
 class PlacementIn(In):
