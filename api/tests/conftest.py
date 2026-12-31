@@ -2,6 +2,7 @@
 import os
 
 import pytest
+from flask_jwt_extended import create_access_token
 from sqlalchemy import make_url
 from sqlalchemy.orm import scoped_session, sessionmaker
 
@@ -36,6 +37,14 @@ def session(app):
     db.session = real
     outer.rollback()  # nothing the test did is kept
     connection.close()
+
+
+def signed_in(app, user):  # a client sending a token
+    client = app.test_client()
+    with app.app_context():
+        token = create_access_token(identity=str(user.id))
+    client.environ_base['HTTP_AUTHORIZATION'] = f'Bearer {token}'
+    return client
 
 
 @pytest.fixture

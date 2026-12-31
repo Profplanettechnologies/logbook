@@ -94,6 +94,7 @@ erDiagram
 
 | Method | Path | Who | Errors | Story |
 |---|---|---|---|---|
+| POST | /api/auth/register | anyone, as a student; a lecturer adds supervisors | 400, 403, 409 | S8 |
 | POST | /api/auth/login | anyone | 400, 401, 429 | S8 |
 | POST | /api/auth/refresh | a logged-in user | 401 | S8 |
 | GET | /api/auth/me | a logged-in user | 401 | S8 |
