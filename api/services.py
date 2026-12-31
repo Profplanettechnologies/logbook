@@ -30,3 +30,18 @@ def create_placement(session, *, student: User, supervisor: User,
     session.add(placement)
     session.flush()  # the caller commits, once
     return placement
+
+
+class NotFound(LookupError):  # 404, as in Phase 6's ledger.py
+    pass
+
+
+class StateError(Exception):  # 409: the status does not allow it
+    pass
+
+
+def find_user(session, user_id: int, field: str) -> User:
+    user = session.get(User, user_id)
+    if user is None:  # a wrong id in the body: 400
+        raise RuleError(field, f'There is no user {user_id}.')
+    return user
