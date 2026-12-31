@@ -49,6 +49,10 @@ class PlacementIn(In):
     ends_on: date
 
 
+class PlacementQuery(PageQuery):
+    q: str | None = Field(None, min_length=2)
+
+
 class PersonOut(Out):
     id: int
     full_name: str
