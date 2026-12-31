@@ -8,6 +8,7 @@ from tests.factories import make_entry, make_user
 REFUSED = [  # (who calls, method, path): each one must get 403
     ('supervisor', 'post', '/api/placements/{p}/entries'),
     ('other student', 'post', '/api/placements/{p}/entries'),
+    ('other student', 'patch', '/api/entries/{e}'),
     ('other supervisor', 'post', '/api/entries/{e}/approve'),
     ('other supervisor', 'post', '/api/entries/{e}/return'),
     ('other lecturer', 'get', '/api/placements/{p}/entries'),
