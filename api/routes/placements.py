@@ -1,15 +1,38 @@
 """Attachment Logbook API: /api/placements."""
 from flask import Blueprint, request
-from flask_jwt_extended import current_user
-from sqlalchemy import func, select
+from flask_jwt_extended import current_user, jwt_required
+from sqlalchemy import func, or_, select
+from sqlalchemy.orm import joinedload
 
 from app import db
 from guards import role_required
 from models import Entry, Placement, User
-from schemas import PlacementIn, PlacementOut, to_json
+from paging import page_of
+from schemas import PlacementIn, PlacementOut, PlacementQuery, to_json
 from services import create_placement, find_user
 
 bp = Blueprint('placements', __name__, url_prefix='/api/placements')
+
+
+@bp.get('')
+@jwt_required()
+def my_placements():  # S4, S5: only rows you are part of
+    query = PlacementQuery.model_validate(request.args.to_dict())
+    me = current_user.id
+    stmt = (select(Placement).join(Placement.student)
+            .where(or_(Placement.student_id == me,
+                       Placement.supervisor_id == me,
+                       Placement.lecturer_id == me))
+            .options(joinedload(Placement.student),  # no N+1
+                     joinedload(Placement.supervisor),
+                     joinedload(Placement.lecturer))
+            .order_by(User.full_name, Placement.id))
+    if query.q:
+        pattern = f'%{query.q}%'
+        stmt = stmt.where(or_(User.full_name.ilike(pattern),
+                              Placement.workplace.ilike(pattern)))
+    return page_of(stmt, query,
+                   lambda row: to_json(PlacementOut, row.Placement))
 
 
 @bp.post('')
