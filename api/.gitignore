@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+.coverage
+instance/
+note*
+big.jpg
+prod.env
+*.pem

@@ -1,0 +1,7 @@
+# never copied into the image
+.venv/
+.env
+**/*.env
+**/*.pem
+**/__pycache__/
+.pytest_cache/
