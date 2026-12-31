@@ -4,11 +4,32 @@ from flask_jwt_extended import jwt_required
 
 from app import db
 from guards import check_owner
-from schemas import EntryOut, to_json
-from services import find_entry, update_entry
+from schemas import EntryOut, ReturnIn, to_json
+from services import find_entry, review, update_entry
 from uploads import save_photo
 
 bp = Blueprint('entries', __name__, url_prefix='/api/entries')
+
+
+@bp.post('/<int:entry_id>/approve')
+@jwt_required()
+def approve(entry_id):  # S2
+    entry = find_entry(db.session, entry_id)
+    check_owner(entry.placement, 'supervisor')
+    review(db.session, entry, 'approved')
+    db.session.commit()
+    return to_json(EntryOut, entry)
+
+
+@bp.post('/<int:entry_id>/return')
+@jwt_required()
+def send_back(entry_id):  # S2
+    entry = find_entry(db.session, entry_id)
+    check_owner(entry.placement, 'supervisor')
+    data = ReturnIn.model_validate(request.get_json())
+    review(db.session, entry, 'returned', data.comment)
+    db.session.commit()
+    return to_json(EntryOut, entry)
 
 
 @bp.post('/<int:entry_id>/photo')
