@@ -1,4 +1,5 @@
 """Attachment Logbook API: the shapes of what comes in and goes out."""
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -38,3 +39,26 @@ class UserOut(Out):  # never password_hash
     email: str
     full_name: str
     role: str
+
+
+class PlacementIn(In):
+    student_id: int
+    supervisor_id: int
+    workplace: str = Field(min_length=3)
+    starts_on: date
+    ends_on: date
+
+
+class PersonOut(Out):
+    id: int
+    full_name: str
+
+
+class PlacementOut(Out):
+    id: int
+    student: PersonOut
+    supervisor: PersonOut
+    lecturer: PersonOut
+    workplace: str
+    starts_on: date
+    ends_on: date
