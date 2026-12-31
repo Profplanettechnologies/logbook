@@ -51,6 +51,8 @@ jobs:
         run: python -m pyflakes ./*.py routes tests
       - name: Build the database from the migrations
         run: flask --app app db upgrade
+      - name: Check every model change has a migration
+        run: flask --app app db check
       - name: Run the tests
         run: pytest
 

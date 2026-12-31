@@ -55,6 +55,7 @@ erDiagram
         string email UK
         string full_name
         string role
+        string password_hash
     }
     placements {
         int id PK
@@ -77,6 +78,18 @@ erDiagram
         text comment "when returned"
     }
 ```
+
+## Rules
+
+- One entry per placement and week (S1): entries_one_per_week
+- Hours 0 to 60 (S1): entries_hours_range
+- A week starts on a Monday (S1)
+- An entry's week is inside its placement (S1)
+- A returned entry has a comment (S2)
+- Approved entries lock (S3)
+- Each person on a placement has the right role (S7)
+- A placement ends after it starts (S7)
+
 ## API endpoints
 
 | Method | Path | Who | Errors | Story |
