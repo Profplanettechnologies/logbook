@@ -87,3 +87,9 @@ export function addPhoto(entryId: number, photo: File) {
   return apiFetch<Entry>(`/api/entries/${entryId}/photo`,
     { method: 'POST', body });
 }
+
+export function review(entryId: number, action: 'approve' | 'return',
+  comment: string) {
+  return send('POST', `/api/entries/${entryId}/${action}`,
+    action === 'return' ? { comment } : {});
+}
