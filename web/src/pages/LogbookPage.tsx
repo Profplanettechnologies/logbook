@@ -52,6 +52,10 @@ export function LogbookPage() {
                 alt={`Photo for the week of ${entry.week_starting}`}
                 className="mt-2 max-h-60 rounded" />
             )}
+            {role === 'student' && entry.status !== 'approved' && (
+              <Link to={`/placements/${id}/entries/${entry.id}`}
+                className="underline">Fix this entry</Link>
+            )}
           </li>
         ))}
       </ul>
