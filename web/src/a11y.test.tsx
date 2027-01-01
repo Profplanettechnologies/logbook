@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, test } from 'vitest';
 import { axeProblems } from './test/axe';
-import { ENTRY, STUDENT } from './test/data';
+import { ENTRY, logbook, STUDENT } from './test/data';
 import { mockFetch } from './test/mockFetch';
 import { renderApp } from './test/render';
 
@@ -14,7 +14,7 @@ test('the entry form and its messages have no axe problems', async () => {
 });
 
 test('a new page moves focus to its heading', async () => {
-  mockFetch({ 'GET /api/placements/1/entries': [200, { items: [ENTRY] }] });
+  mockFetch({ 'GET /api/placements/1/entries': [200, logbook(ENTRY)] });
   const { container } = renderApp('/placements/1', STUDENT);
   await screen.findByText('Waiting for approval, 38 hours');
   expect(await axeProblems(container)).toEqual([]);

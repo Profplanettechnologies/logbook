@@ -93,6 +93,11 @@ class PlacementQuery(PageQuery):
     q: str | None = Field(None, min_length=2)
 
 
+class UserQuery(PageQuery):
+    role: Literal['student', 'supervisor']
+    q: str | None = Field(None, min_length=2)
+
+
 class PersonOut(Out):
     id: int
     full_name: str

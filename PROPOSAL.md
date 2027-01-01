@@ -107,6 +107,7 @@ erDiagram
 | PATCH | /api/entries/ID | its student | 400, 403, 409 | S3 |
 | POST | /api/entries/ID/approve | its supervisor | 403, 409 | S2 |
 | POST | /api/entries/ID/return | its supervisor | 400, 403, 409 | S2 |
+| GET | /api/users?role=&q= | lecturer | 400, 403 | S7 |
 ## Screens
 ## Plan: day by day
 
