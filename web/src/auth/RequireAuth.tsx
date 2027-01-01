@@ -22,7 +22,8 @@ export function RequireAuth() {
   return (
     <>
       <nav aria-label="Main"
-        className="mb-4 flex flex-wrap items-center gap-4 text-sm">
+        className="mb-4 flex flex-wrap items-center gap-4 text-sm
+          print:hidden">
         {NAV[auth.user.role].map(([path, name]) => (
           <NavLink key={path} to={path}
             className="underline aria-[current=page]:font-bold">
