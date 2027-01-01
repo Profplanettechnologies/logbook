@@ -22,10 +22,10 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 [context.production.environment]
-  VITE_API_URL = "https://api.logbook.co.ke"
+  VITE_API_URL = "https://api.logbook.example"
   VITE_APP_ENV = "production"
 
 # previews call the preview API, never the live one
 [context.deploy-preview.environment]
-  VITE_API_URL = "https://logbook-api-preview.onrender.com"
+  VITE_API_URL = "https://logbook-api-preview-01gl.onrender.com"
   VITE_APP_ENV = "preview"

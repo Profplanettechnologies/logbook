@@ -8,7 +8,8 @@ export function ReviewActions({ entry }: { entry: Entry }) {
   const mutation = useMutation({
     mutationFn: (action: 'approve' | 'return') =>
       review(entry.id, action, comment.trim()),
-    onSuccess: () => queryClient.invalidateQueries({
+    // after a 409 too: the card was out of date, so read it again
+    onSettled: () => queryClient.invalidateQueries({
       queryKey: ['entries', String(entry.placement_id)] }),
   });
   const box = `comment-${entry.id}`;

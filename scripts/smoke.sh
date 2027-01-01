@@ -22,4 +22,10 @@ fi
 
 # the database answers, and it is the environment we meant
 curl -fsS "$api/api/health" | jq -e --arg env "$env" '.env == $env'
+# the preview has made-up people: one of them logs in
+if [ "$env" = preview ]; then
+  curl -fsS "$api/api/auth/login" -H 'Content-Type: application/json' \
+    -d '{"email": "lecturer@example.com", "password": "logbook-demo-2026"}' \
+    | jq -e '.user.role == "lecturer"'
+fi
 echo "Smoke test passed: $api runs $commit"

@@ -1,0 +1,11 @@
+{
+  "valid": {"week_starting": "2026-10-07", "tasks": "Rewound a pump motor.",
+            "skills": "Winding", "hours": 38},
+  "cases": [
+    {"change": {"hours": 60}, "ok": true},
+    {"change": {"hours": 61}, "ok": false},
+    {"change": {"hours": 37.5}, "ok": false},
+    {"change": {"tasks": "ab"}, "ok": false},
+    {"change": {"tasks": "  a  "}, "ok": false}
+  ]
+}
