@@ -1,6 +1,4 @@
-import type { ApiError } from '../api/client';
-
-type LoadErrorProps = { error: ApiError; onRetry: () => void };
+type LoadErrorProps = { error: Error; onRetry: () => void };
 
 export function LoadError({ error, onRetry }: LoadErrorProps) {
   return (
