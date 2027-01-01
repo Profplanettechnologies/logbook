@@ -21,6 +21,18 @@ export type Placement = {
   ends_on: string;
 };
 
+export type Entry = {
+  id: number;
+  placement_id: number;
+  week_starting: string;
+  tasks: string;
+  skills: string;
+  hours: number;
+  status: 'submitted' | 'returned' | 'approved';
+  photo: string | null;  // a name for /api/files/<name>
+  comment: string | null;
+};
+
 export type SummaryRow = {
   placement_id: number;
   student: string;
@@ -42,4 +54,36 @@ export function getPlacements(q: string, page: number,
 export function getSummary(signal: AbortSignal) {
   return apiFetch<{ items: SummaryRow[] }>('/api/placements/summary',
     { signal });
+}
+
+export function getEntries(placementId: string, signal: AbortSignal) {
+  return apiFetch<{ items: Entry[] }>(
+    `/api/placements/${placementId}/entries`, { signal });
+}
+
+// sends JSON, and reads the entry the API saved
+function send(method: string, path: string, body: object) {
+  return apiFetch<Entry>(path, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+export type EntryFix = { tasks: string; skills: string; hours: number };
+
+export function addEntry(placementId: string,
+  body: EntryFix & { week_starting: string }) {
+  return send('POST', `/api/placements/${placementId}/entries`, body);
+}
+
+export function fixEntry(entryId: number, body: EntryFix) {
+  return send('PATCH', `/api/entries/${entryId}`, body);
+}
+
+export function addPhoto(entryId: number, photo: File) {
+  const body = new FormData();  // the browser sets the Content-Type
+  body.append('photo', photo);
+  return apiFetch<Entry>(`/api/entries/${entryId}/photo`,
+    { method: 'POST', body });
 }
