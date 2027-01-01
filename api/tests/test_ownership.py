@@ -13,6 +13,9 @@ REFUSED = [  # (who calls, method, path): each one must get 403
     ('other supervisor', 'post', '/api/entries/{e}/return'),
     ('other lecturer', 'get', '/api/placements/{p}/entries'),
     ('student', 'get', '/api/placements/summary'),
+    ('other student', 'post', '/api/entries/{e}/photo'),
+    ('student', 'post', '/api/placements'),
+    ('student', 'get', '/api/users'),
 ]
 
 

@@ -18,7 +18,7 @@ test('S7: a new search clears the chosen student', async () => {
     'GET /api/users?role=student&q=den&per_page=10': found(4, 'Dennis'),
   });
   renderApp('/placements/new', LECTURER);
-  const search = screen.getByLabelText('Search students');
+  const search = await screen.findByLabelText('Search students');
   await user.type(search, 'fa');
   await user.selectOptions(screen.getByLabelText('Student'),
     await screen.findByRole('option', { name: 'Faith, p5@example.com' }));

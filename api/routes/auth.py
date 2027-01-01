@@ -1,4 +1,6 @@
 """Attachment Logbook API: /api/auth, accounts and logging in."""
+import hashlib
+
 from flask import Blueprint, abort, request
 from flask_jwt_extended import (create_access_token,
                                 create_refresh_token, current_user,
@@ -8,7 +10,7 @@ from sqlalchemy import select
 from werkzeug.security import (check_password_hash,
                                generate_password_hash)
 
-from app import db
+from app import db, limiter
 from models import User
 from schemas import LoginIn, RegisterIn, UserOut, to_json
 
@@ -33,7 +35,17 @@ def register():
     return to_json(UserOut, user), 201
 
 
+def tried_email() -> str:  # the account guessed at, as a fingerprint
+    body = request.get_json(silent=True)
+    email = body.get('email') if isinstance(body, dict) else None
+    tidy = str(email or '').strip().lower()
+    return hashlib.sha256(tidy.encode()).hexdigest()[:16]
+
+
 @bp.post('/login')
+@limiter.limit('5 per minute', key_func=tried_email,
+               deduct_when=lambda res: res.status_code == 401,
+               error_message='Too many wrong passwords. Wait a minute.')
 def login():
     data = LoginIn.model_validate(request.get_json())
     user = db.session.scalar(

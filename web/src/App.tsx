@@ -1,14 +1,22 @@
 import { Navigate, Route, Routes } from 'react-router';
+import { lazy } from 'react';
 import { useAuth } from './auth/authContext';
 import { RequireAuth } from './auth/RequireAuth';
 import { RequireRole } from './auth/RequireRole';
 import { Layout } from './layout/Layout';
-import { EntryPage } from './pages/EntryPage';
-import { LogbookPage } from './pages/LogbookPage';
 import { LoginPage } from './pages/LoginPage';
-import { NewPlacementPage } from './pages/NewPlacementPage';
-import { PlacementsPage } from './pages/PlacementsPage';
-import { SummaryPage } from './pages/SummaryPage';
+
+// each page becomes its own file, fetched on its first visit
+const EntryPage = lazy(() => import('./pages/EntryPage')
+  .then((m) => ({ default: m.EntryPage })));
+const LogbookPage = lazy(() => import('./pages/LogbookPage')
+  .then((m) => ({ default: m.LogbookPage })));
+const NewPlacementPage = lazy(() => import('./pages/NewPlacementPage')
+  .then((m) => ({ default: m.NewPlacementPage })));
+const PlacementsPage = lazy(() => import('./pages/PlacementsPage')
+  .then((m) => ({ default: m.PlacementsPage })));
+const SummaryPage = lazy(() => import('./pages/SummaryPage')
+  .then((m) => ({ default: m.SummaryPage })));
 
 function Home() {  // "/" sends each role to its first screen
   const { auth } = useAuth();

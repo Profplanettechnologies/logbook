@@ -1,8 +1,8 @@
 """Attachment Logbook: the tables, as Python classes."""
 from datetime import date
 
-from sqlalchemy import (CheckConstraint, ForeignKey, Identity, Text,
-                        UniqueConstraint)
+from sqlalchemy import (CheckConstraint, ForeignKey, Identity, Index,
+                        Text, UniqueConstraint)
 from sqlalchemy.orm import (DeclarativeBase, Mapped, mapped_column,
                             registry, relationship)
 from werkzeug.security import (check_password_hash,
@@ -31,6 +31,10 @@ class User(Base):
         CheckConstraint(
             "role IN ('student', 'supervisor', 'lecturer')",
             name='users_role_known'),
+        Index('users_search_idx', 'full_name', 'email',
+              postgresql_using='gin',
+              postgresql_ops={'full_name': 'gin_trgm_ops',
+                              'email': 'gin_trgm_ops'}),
     )
 
     id: Mapped[int] = mapped_column(

@@ -82,8 +82,8 @@ def find_entry(session, entry_id: int) -> Entry:
     return entry
 
 
-def find_placement(session, placement_id: int) -> Placement:
-    placement = session.get(Placement, placement_id)
+def find_placement(session, placement_id: int, *options) -> Placement:
+    placement = session.get(Placement, placement_id, options=options)
     if placement is None:
         raise NotFound('No such placement')
     return placement

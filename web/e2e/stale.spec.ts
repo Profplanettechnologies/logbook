@@ -10,6 +10,8 @@ test('the second tab shows the approval after its 409',
     for (const page of [first, second]) {  // each tab logs in
       await logIn(page, 'rewinds@example.com');
       await page.getByRole('link', { name: 'Dennis Kiprotich' }).click();
+      await expect(card(page, '14 Sept 2026')
+        .getByRole('button', { name: 'Approve' })).toBeVisible();
     }
     await card(first, '14 Sept 2026')
       .getByRole('button', { name: 'Approve' }).click();

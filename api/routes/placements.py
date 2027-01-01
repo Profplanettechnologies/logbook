@@ -2,7 +2,7 @@
 from flask import Blueprint, request
 from flask_jwt_extended import current_user, jwt_required
 from sqlalchemy import func, or_, select
-from sqlalchemy.orm import joinedload
+from sqlalchemy.orm import joinedload, selectinload
 
 from app import db
 from guards import check_owner, role_required
@@ -30,9 +30,9 @@ def my_placements():  # S4, S5: only rows you are part of
                      joinedload(Placement.lecturer))
             .order_by(User.full_name, Placement.id))
     if query.q:
-        pattern = f'%{query.q}%'
-        stmt = stmt.where(or_(User.full_name.ilike(pattern),
-                              Placement.workplace.ilike(pattern)))
+        stmt = stmt.where(or_(
+            User.full_name.icontains(query.q, autoescape=True),
+            Placement.workplace.icontains(query.q, autoescape=True)))
     return page_of(stmt, query,
                    lambda row: to_json(PlacementOut, row.Placement))
 
@@ -76,7 +76,11 @@ def summary():  # S4: counted, never stored
 @bp.get('/<int:placement_id>/entries')
 @jwt_required()
 def entries_of(placement_id):  # S2, S6: about 26 weeks, so no pages
-    placement = find_placement(db.session, placement_id)
+    placement = find_placement(
+        db.session, placement_id,
+        joinedload(Placement.student), joinedload(Placement.supervisor),
+        joinedload(Placement.lecturer),  # one row each: a JOIN
+        selectinload(Placement.entries))  # a list: one IN query
     check_owner(placement, 'student', 'supervisor', 'lecturer')
     return {'placement': to_json(PlacementOut, placement),
             'items': [to_json(EntryOut, e) for e in placement.entries]}

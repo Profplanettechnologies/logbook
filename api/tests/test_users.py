@@ -15,3 +15,10 @@ def test_a_lecturer_finds_students_by_name(app, session):
 def test_only_a_lecturer_sees_the_list(app, session):
     client = signed_in(app, make_user(session))
     assert client.get('/api/users?role=student').status_code == 403
+
+
+def test_an_underscore_is_a_letter(app, session):
+    make_user(session, full_name='Faith Njeri')
+    client = signed_in(app, make_user(session, 'lecturer'))
+    res = client.get('/api/users?role=student&q=__')
+    assert res.json['total'] == 0
