@@ -1,24 +1,43 @@
-import { Link, Route, Routes } from 'react-router';
+import { Navigate, Route, Routes } from 'react-router';
+import { useAuth } from './auth/authContext';
 import { RequireAuth } from './auth/RequireAuth';
-import { EnvBanner } from './components/EnvBanner';
+import { RequireRole } from './auth/RequireRole';
+import { Layout } from './layout/Layout';
+import { EntryPage } from './pages/EntryPage';
+import { LogbookPage } from './pages/LogbookPage';
 import { LoginPage } from './pages/LoginPage';
+import { PlacementsPage } from './pages/PlacementsPage';
+import { SummaryPage } from './pages/SummaryPage';
+
+function Home() {  // "/" sends each role to its first screen
+  const { auth } = useAuth();
+  const lecturer = auth.status === 'signedIn'
+    && auth.user.role === 'lecturer';
+  return (
+    <Navigate to={lecturer ? '/summary' : '/placements'} replace />
+  );
+}
 
 export default function App() {
   return (
-    <>
-      <EnvBanner />
-      <main className="mx-auto max-w-4xl p-4">
-        <Link to="/" className="text-2xl font-bold text-brand-700">
-          Attachment Logbook
-        </Link>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route element={<RequireAuth />}>
-            <Route path="/" element={<p>Day 3 builds the screens.</p>} />
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="login" element={<LoginPage />} />
+        <Route element={<RequireAuth />}>
+          <Route index element={<Home />} />
+          <Route path="placements" element={<PlacementsPage />} />
+          <Route path="placements/:id" element={<LogbookPage />} />
+          <Route element={<RequireRole role="student" />}>
+            <Route path="placements/:id/new" element={<EntryPage />} />
+            <Route path="placements/:id/entries/:entryId"
+              element={<EntryPage />} />
           </Route>
-          <Route path="*" element={<p>No such page.</p>} />
-        </Routes>
-      </main>
-    </>
+          <Route element={<RequireRole role="lecturer" />}>
+            <Route path="summary" element={<SummaryPage />} />
+          </Route>
+        </Route>
+        <Route path="*" element={<h2>No such page.</h2>} />
+      </Route>
+    </Routes>
   );
 }
