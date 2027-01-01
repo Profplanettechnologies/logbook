@@ -8,7 +8,8 @@ import { renderApp } from '../test/render';
 async function fillWeek(hours: string) {
   const user = userEvent.setup();
   renderApp('/placements/1/new', STUDENT);
-  await user.type(screen.getByLabelText('Any day in the week'), '2026-11-04');
+  await user.type(
+    await screen.findByLabelText('Any day in the week'), '2026-11-04');
   await user.type(screen.getByLabelText('Tasks'), 'Rewound a pump motor');
   await user.type(screen.getByLabelText('Skills'), 'Winding');
   await user.type(screen.getByLabelText('Hours'), hours);
