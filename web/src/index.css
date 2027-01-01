@@ -5,3 +5,9 @@
   --color-brand-700: #047857; /* white text from here down */
   --color-brand-800: #065f46;
 }
+
+/* a wide left margin, for the punch holes */
+@page {
+  size: A4;
+  margin: 15mm 15mm 15mm 20mm;
+}

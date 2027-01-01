@@ -13,7 +13,7 @@ export function ReviewActions({ entry }: { entry: Entry }) {
   });
   const box = `comment-${entry.id}`;
   return (
-    <div className="mt-3 space-y-2">
+    <div className="mt-3 space-y-2 print:hidden">
       <button type="button" disabled={mutation.isPending}
         onClick={() => mutation.mutate('approve')}
         className="rounded bg-brand-700 px-3 py-2 text-white
