@@ -5,6 +5,7 @@ import { getEntries, type Entry } from '../api/logbook';
 import { useAuth } from '../auth/authContext';
 import { Loading } from '../components/Loading';
 import { LoadError } from '../components/LoadError';
+import { ReviewActions } from '../components/ReviewActions';
 import { showDate } from '../dates';
 
 const STATUS: Record<Entry['status'], string> = {
@@ -55,6 +56,9 @@ export function LogbookPage() {
             {role === 'student' && entry.status !== 'approved' && (
               <Link to={`/placements/${id}/entries/${entry.id}`}
                 className="underline">Fix this entry</Link>
+            )}
+            {role === 'supervisor' && entry.status === 'submitted' && (
+              <ReviewActions entry={entry} />
             )}
           </li>
         ))}
