@@ -21,11 +21,25 @@ export type Placement = {
   ends_on: string;
 };
 
+export type SummaryRow = {
+  placement_id: number;
+  student: string;
+  workplace: string;
+  submitted: number;
+  returned: number;
+  approved: number;
+};
+
 export function getPlacements(q: string, page: number,
   signal: AbortSignal) {
   const params = new URLSearchParams({ page: String(page),
     per_page: '10' });
   if (q) params.set('q', q);
   return apiFetch<Page<Placement>>(`/api/placements?${params}`,
+    { signal });
+}
+
+export function getSummary(signal: AbortSignal) {
+  return apiFetch<{ items: SummaryRow[] }>('/api/placements/summary',
     { signal });
 }
