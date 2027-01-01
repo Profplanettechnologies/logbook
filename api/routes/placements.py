@@ -78,7 +78,8 @@ def summary():  # S4: counted, never stored
 def entries_of(placement_id):  # S2, S6: about 26 weeks, so no pages
     placement = find_placement(db.session, placement_id)
     check_owner(placement, 'student', 'supervisor', 'lecturer')
-    return {'items': [to_json(EntryOut, e) for e in placement.entries]}
+    return {'placement': to_json(PlacementOut, placement),
+            'items': [to_json(EntryOut, e) for e in placement.entries]}
 
 
 @bp.post('/<int:placement_id>/entries')

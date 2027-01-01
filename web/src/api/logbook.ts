@@ -57,7 +57,7 @@ export function getSummary(signal: AbortSignal) {
 }
 
 export function getEntries(placementId: string, signal: AbortSignal) {
-  return apiFetch<{ items: Entry[] }>(
+  return apiFetch<{ placement: Placement; items: Entry[] }>(
     `/api/placements/${placementId}/entries`, { signal });
 }
 
@@ -92,4 +92,19 @@ export function review(entryId: number, action: 'approve' | 'return',
   comment: string) {
   return send('POST', `/api/entries/${entryId}/${action}`,
     action === 'return' ? { comment } : {});
+}
+
+export type FoundPerson = Person & { email: string };
+
+export function findPeople(role: string, q: string, signal: AbortSignal) {
+  const params = new URLSearchParams({ role, q, per_page: '10' });
+  return apiFetch<Page<FoundPerson>>(`/api/users?${params}`, { signal });
+}
+
+export function addPlacement(body: object) {
+  return apiFetch<Placement>('/api/placements', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
 }

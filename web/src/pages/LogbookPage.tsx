@@ -25,6 +25,12 @@ export function LogbookPage() {
   return (
     <>
       <h2 className="text-lg font-bold">Weekly entries</h2>
+      {query.data && (
+        <p>
+          {query.data.placement.student.full_name},{' '}
+          {query.data.placement.workplace}
+        </p>
+      )}
       {role === 'student' && (
         <Link to={`/placements/${id}/new`}
           className="my-3 inline-block underline">

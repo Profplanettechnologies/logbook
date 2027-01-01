@@ -6,6 +6,7 @@ import { Layout } from './layout/Layout';
 import { EntryPage } from './pages/EntryPage';
 import { LogbookPage } from './pages/LogbookPage';
 import { LoginPage } from './pages/LoginPage';
+import { NewPlacementPage } from './pages/NewPlacementPage';
 import { PlacementsPage } from './pages/PlacementsPage';
 import { SummaryPage } from './pages/SummaryPage';
 
@@ -34,6 +35,7 @@ export default function App() {
           </Route>
           <Route element={<RequireRole role="lecturer" />}>
             <Route path="summary" element={<SummaryPage />} />
+            <Route path="placements/new" element={<NewPlacementPage />} />
           </Route>
         </Route>
         <Route path="*" element={<h2>No such page.</h2>} />

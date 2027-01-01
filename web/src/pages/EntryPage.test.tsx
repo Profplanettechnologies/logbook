@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, test } from 'vitest';
-import { ENTRY, STUDENT } from '../test/data';
+import { ENTRY, logbook, STUDENT } from '../test/data';
 import { mockFetch } from '../test/mockFetch';
 import { renderApp } from '../test/render';
 
@@ -29,7 +29,7 @@ test("S1: the API's 409 appears beside the week", async () => {
       error: 'This week already has an entry',
       details: [{ field: 'week_starting',
         message: 'This week already has an entry' }] }],
-    'GET /api/placements/1/entries': [200, { items: [ENTRY] }],
+    'GET /api/placements/1/entries': [200, logbook(ENTRY)],
   });
   await fillWeek('38');
   const week = screen.getByLabelText('Any day in the week');

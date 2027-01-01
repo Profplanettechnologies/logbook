@@ -4,7 +4,8 @@ import { useAuth, type User } from './authContext';
 const NAV: Record<User['role'], [path: string, name: string][]> = {
   student: [['/placements', 'My logbook']],
   supervisor: [['/placements', 'My students']],
-  lecturer: [['/summary', 'Summary'], ['/placements', 'Search']],
+  lecturer: [['/summary', 'Summary'], ['/placements', 'Search'],
+    ['/placements/new', 'New placement']],
 };
 
 export function RequireAuth() {

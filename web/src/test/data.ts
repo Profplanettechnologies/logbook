@@ -20,3 +20,8 @@ export const ENTRY: Entry = {
   tasks: 'Rewound a pump motor', skills: 'Winding', hours: 38,
   status: 'submitted', photo: null, comment: null,
 };
+
+// GET /api/placements/1/entries, as the API answers it
+export function logbook(...items: Entry[]) {
+  return { placement: PLACEMENT, items };
+}
