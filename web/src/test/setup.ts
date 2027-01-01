@@ -14,4 +14,5 @@ vi.stubGlobal('matchMedia', (query: string) => ({
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  vi.restoreAllMocks();
 });
