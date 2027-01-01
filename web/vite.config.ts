@@ -25,6 +25,7 @@ export default defineConfig(({ mode }) => {
     build: { sourcemap: 'hidden' }, // no sourceMappingURL comment
     test: {
       environment: 'jsdom',             // a browser-like page in Node
+      include: ['src/**/*.test.{ts,tsx}'],  // e2e/ is Playwright's
       setupFiles: ['./src/test/setup.ts'],  // runs before each file
     },
     plugins: [

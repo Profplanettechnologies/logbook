@@ -2,7 +2,8 @@
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+from pydantic import (AfterValidator, BaseModel, ConfigDict, Field,
+                      StringConstraints)
 from pydantic_core import PydanticCustomError
 
 
@@ -50,18 +51,20 @@ def hours_in_range(hours: int) -> int:
 
 
 Hours = Annotated[int, AfterValidator(hours_in_range)]
+# spaces at either end removed before min_length, as Zod's .trim()
+Trimmed = Annotated[str, StringConstraints(strip_whitespace=True)]
 
 
 class EntryIn(In):
     week_starting: date
-    tasks: str = Field(min_length=3)
-    skills: str = Field(min_length=1)
+    tasks: Trimmed = Field(min_length=3)
+    skills: Trimmed = Field(min_length=1)
     hours: Hours
 
 
 class EntryFix(In):  # PATCH: send only what you change
-    tasks: str | None = Field(None, min_length=3)
-    skills: str | None = Field(None, min_length=1)
+    tasks: Trimmed | None = Field(None, min_length=3)
+    skills: Trimmed | None = Field(None, min_length=1)
     hours: Hours | None = None
 
 
